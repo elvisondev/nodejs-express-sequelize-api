@@ -1,7 +1,7 @@
 const ErrorBase = require('../error/ErrorBase.js');
 
 // eslint-disable-next-line no-unused-vars
-function errorHandler(error, req, res, next) {
+function ErrorHandler(error, req, res, next) {
   if (error instanceof ErrorBase) {
     error.sendResponse(res);
   } else {
@@ -10,4 +10,4 @@ function errorHandler(error, req, res, next) {
   }
 }
 
-module.exports = errorHandler;
+module.exports = ErrorHandler;

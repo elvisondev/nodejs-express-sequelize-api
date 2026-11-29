@@ -11,12 +11,16 @@ module.exports = (sequelize, DataTypes) => {
       });
       Pessoa.hasMany(models.Matricula, {
         foreignKey: 'estudante_id',
-       scope: { status: 'matriculado' },
+        scope: { status: 'matriculado' },
         as: 'aulasMatriculadas'
       });
       Pessoa.hasMany(models.Matricula, {
         foreignKey: 'estudante_id',
-        as:  'todasMatriculas'
+        as: 'todasMatriculas'
+      });
+
+      Pessoa.belongsTo(models.Role, {
+        foreignKey: 'role_id'
       });
     }
   }
@@ -46,11 +50,14 @@ module.exports = (sequelize, DataTypes) => {
           cpfValido: cpf => {
             if (!validarCpf(cpf)) throw new Error('Número de CPF inválido');
           }
-        },
-
+        }
       },
       ativo: DataTypes.BOOLEAN,
-      role: DataTypes.STRING
+      role: DataTypes.STRING,
+      role_id: {
+        type:DataTypes.INTEGER,
+        allowNull: true
+      }
     },
     {
       sequelize,
@@ -69,10 +76,10 @@ module.exports = (sequelize, DataTypes) => {
         registros: {
           where: {}
         },
-        byRole(role) {
+        byRole(role_id) {
           return {
             where: {
-              role: role
+              role_id: role_id
             }
           };
         }
