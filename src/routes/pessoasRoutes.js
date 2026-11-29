@@ -8,7 +8,7 @@ const matriculaController = new MatriculaController();
 const router = Router();
 
 router.get('/pessoas', (req, res) => pessoaController.getAll(req, res)); // * Listas todos
-router.get('/pessoas/roles', (req, res) => pessoaController.getPeopleByRole(req, res)); // * Lista todos por escopo / estudante/ docente
+router.get('/pessoas/roles', (req, res, next) => pessoaController.getPeopleByRole(req, res, next)); // * Lista todos por escopo / estudante/ docente
 
 router.get('/pessoas/todos', (req, res) => pessoaController.getAllPeople(req, res)); // * Listas todos / escopo
 

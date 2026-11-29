@@ -30,8 +30,8 @@ class PessoaService extends Services {
     return listPerson;
   }
 
-  async findAllByRole(byRole) {
-    const role = await super.findAllByScope({ method: ['byRole', byRole] });
+  async findAllByRole(role_id) {
+    const role = await super.findAllByScope({ method: ['byRole', role_id] });
     return role;
   }
 

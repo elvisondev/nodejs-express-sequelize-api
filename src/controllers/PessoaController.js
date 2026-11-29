@@ -1,9 +1,13 @@
 const Controllers = require('./BaseController.js');
 const PessoaService = require('../services/PessoaServices.js');
+const ErrorBadRequest = require('../error/BadRequest.js');
+const RoleService = require('../services/RoleServices.js')
+const ErrorNotFound = require('../error/NotFound.js');
 const console = require('console');
 const { STATUS } = require('../utils/http.js');
 
 const pessoaServices = new PessoaService();
+const roleService = new RoleService()
 
 class PessoaController extends Controllers {
   constructor() {
@@ -64,24 +68,24 @@ class PessoaController extends Controllers {
     }
   }
 
-  async getPeopleByRole(req, res) {
-    const byRole = req.query.role;
-
-    const rolesPermision = ['docente', 'estudante'];
+  async getPeopleByRole(req, res, next) {
+    const role_id = Number(req.query.role_id);
 
     try {
-      if (!rolesPermision.includes(byRole)) {
-        return res
-          .status(STATUS.BAD_REQUEST)
-          .json({ message: 'Cargo não encontrado' });
+      if (!Number.isInteger(role_id) || role_id <= 0 ) {
+        return next(new ErrorBadRequest('O role_id deve ser um número inteiro positivo'))
       }
-      const role = await pessoaServices.findAllByRole(byRole);
+
+      const verifyRoleID = await roleService.findRecordById(role_id)
+      if(verifyRoleID === null){
+        return next(new ErrorNotFound('Cargo não encontrado para o ID informado.'))
+      }
+
+      const role = await pessoaServices.findAllByRole(role_id);
       res.status(STATUS.OK).json(role);
     } catch (error) {
       console.error(error);
-      return res
-        .status(STATUS.INTERNAL_SERVER_ERROR)
-        .json({ message: 'Error interno do servidor' });
+      next(error)
     }
   }
 

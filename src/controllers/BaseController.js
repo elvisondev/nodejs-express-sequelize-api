@@ -41,7 +41,6 @@ class Controllers {
   async getOne(req, res) {
     const { ...params } = req.params;
     const where = convertIDs(params)
-    console.log(params)
 
     try {
       const oneID = await this.entidadeServices.findRecord(where);
