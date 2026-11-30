@@ -690,15 +690,22 @@ Os cenários de integração existentes cobrem:
 
 Na validação deste README, `npm run test:jest -- --runInBand` passou: **6 suítes e 39 testes**. O script nativo `npm test` executou **0 testes** porque não existem testes no caminho configurado.
 
-## Melhorias futuras e divergências conhecidas
+## Sobre o projeto
 
-`arquivos-base/requisitos.md` marca RF01 a RF07 como implementados. Os requisitos de consulta por datas (RF05), lotação e matrículas (RF06) e cancelamento transacional (RF07) têm implementação e testes de integração. As pendências abaixo são limitações observáveis no código atual, não funcionalidades já concluídas:
+Este projeto foi desenvolvido com finalidade educacional, como parte dos meus estudos em desenvolvimento back-end com Node.js.
 
-- validar os dígitos verificadores do CPF, além do comprimento e do formato numérico;
-- fazer a criação de matrícula validar/usar o estudante informado na URL; também decidir se a exclusão deve conferir o vínculo entre estudante e matrícula;
-- converter conflitos de unicidade em `409` também na atualização de pessoa; atualmente o tratamento genérico pode retornar `500`;
-- definir e validar capacidade positiva obrigatória, alinhar os seeders com essa regra e cobrir o caso de curso sem capacidade;
-- alinhar o script `npm test` com a localização dos testes Jest ou adicionar testes nativos no diretório esperado;
-- declarar Prettier como dependência de desenvolvimento ou ajustar/remover o script `format`.
+O objetivo é consolidar conhecimentos em construção de APIs REST, arquitetura de software, bancos de dados relacionais, ORM, regras de negócio, tratamento de erros e testes automatizados, aplicando boas práticas de desenvolvimento de software.
 
-As divergências entre a implementação e documentos locais incluem a filtragem de pessoas: a API exige `role_id`, não `role=estudante|docente`. O arquivo `docs/PENDENCIAS.md` presente no ambiente de trabalho descreve RF05–RF07 como pendentes, mas diverge do código, dos testes e do checklist atual em `arquivos-base/requisitos.md`. `docs/` é ignorado pelo Git e esse arquivo local não faz parte dos arquivos rastreados do repositório.
+## Autor
+
+**Francisco Elvison Pereira de Sousa**
+
+Graduado em Análise e Desenvolvimento de Sistemas, com foco em desenvolvimento back-end.
+
+- [GitHub](https://github.com/elvisondev)
+- [LinkedIn](https://www.linkedin.com/in/fpelvison/)
+- [Repositório do projeto](https://github.com/elvisondev/nodejs-express-sequelize-api)
+
+---
+
+Projeto desenvolvido para fins de estudo e aprimoramento profissional.
