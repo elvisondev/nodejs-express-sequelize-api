@@ -21,7 +21,7 @@ router.delete('/pessoas/:id', (req, res) => pessoaController.delete(req, res)); 
 router.get('/pessoas/:estudante_id/matriculas', (req, res) => pessoaController.getEnrollments(req, res)); // * Pega a associação do AS aulasmatriculadas ativas
 router.get('/pessoas/:estudante_id/matriculas/todos', (req, res) => pessoaController.getAllEnrollments(req, res)); // * Assosciaão do AS todasMatriculas canceladas
 router.get('/pessoas/:estudante_id/matriculas/confirmadas', (req, res) => matriculaController.getEnrollmentsStudent(req, res)) // * Pega matriculas confirmadas
-router.get('/pessoas/matriculas/lotadas', (req, res) => matriculaController.getAllCourseFull(req, res)) // * Pega cursos lotados
+router.get('/pessoas/matriculas/lotadas', (req, res, next) => matriculaController.getAllCourseFull(req, res, next)) // * Pega cursos lotados
 router.get('/pessoas/:estudante_id/matriculas/:id', (req, res) => matriculaController.getOne(req, res)); // * Busca por apenas matricula e id ou qualquer params
 router.post('/pessoas/:estudante_id/matriculas', (req, res, next) => matriculaController.create(req, res, next)); // * 	Criar pessoas e matricualas
 
