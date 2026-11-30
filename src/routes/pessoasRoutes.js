@@ -13,7 +13,7 @@ router.get('/pessoas/roles', (req, res, next) => pessoaController.getPeopleByRol
 router.get('/pessoas/todos', (req, res) => pessoaController.getAllPeople(req, res)); // * Listas todos / escopo
 
 router.get('/pessoas/:id', (req, res) => pessoaController.getById(req, res)); // * Buscar por ID
-router.post('/pessoas/', (req, res) => pessoaController.create(req, res)); // * 	Criar
+router.post('/pessoas/', (req, res, next) => pessoaController.create(req, res, next)); // * 	Criar
 router.put('/pessoas/:id', (req, res) => pessoaController.update(req, res)); // * Atualizar
 router.put('/pessoas/:estudante_id/cancela', (req, res) => pessoaController.deactivateStudent(req, res)) // * Cancela todas as matriculas de aluno que foi cancelado
 router.delete('/pessoas/:id', (req, res) => pessoaController.delete(req, res)); // * Excluir
@@ -23,7 +23,7 @@ router.get('/pessoas/:estudante_id/matriculas/todos', (req, res) => pessoaContro
 router.get('/pessoas/:estudante_id/matriculas/confirmadas', (req, res) => matriculaController.getEnrollmentsStudent(req, res)) // * Pega matriculas confirmadas
 router.get('/pessoas/matriculas/lotadas', (req, res) => matriculaController.getAllCourseFull(req, res)) // * Pega cursos lotados
 router.get('/pessoas/:estudante_id/matriculas/:id', (req, res) => matriculaController.getOne(req, res)); // * Busca por apenas matricula e id ou qualquer params
-router.post('/pessoas/:estudante_id/matriculas', (req, res) => matriculaController.create(req, res)); // * 	Criar pessoas e matricualas
+router.post('/pessoas/:estudante_id/matriculas', (req, res, next) => matriculaController.create(req, res, next)); // * 	Criar pessoas e matricualas
 
 router.put('/pessoas/:estudante_id/matriculas/:id', (req, res) => matriculaController.update(req, res)); // * Atualiza matriculas
 router.delete('/pessoas/:estudante_id/matriculas/:id', (req, res) => matriculaController.delete(req, res)); // * Deleta matriculas
