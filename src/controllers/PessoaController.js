@@ -89,7 +89,7 @@ class PessoaController extends Controllers {
     }
   }
 
-  async deactivateStudent(req, res) {
+  async deactivateStudent(req, res, next) {
     const { estudante_id } = req.params;
 
     try {
@@ -103,9 +103,7 @@ class PessoaController extends Controllers {
         });
     } catch (error) {
       console.error(error);
-      return res
-        .status(STATUS.INTERNAL_SERVER_ERROR)
-        .json({ message: 'Error interno do servidor' });
+      next(error);
     }
   }
 }

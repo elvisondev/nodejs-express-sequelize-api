@@ -15,7 +15,7 @@ router.get('/pessoas/todos', (req, res) => pessoaController.getAllPeople(req, re
 router.get('/pessoas/:id', (req, res) => pessoaController.getById(req, res)); // * Buscar por ID
 router.post('/pessoas/', (req, res, next) => pessoaController.create(req, res, next)); // * 	Criar
 router.put('/pessoas/:id', (req, res) => pessoaController.update(req, res)); // * Atualizar
-router.put('/pessoas/:estudante_id/cancela', (req, res) => pessoaController.deactivateStudent(req, res)) // * Cancela todas as matriculas de aluno que foi cancelado
+router.put('/pessoas/:estudante_id/cancela', (req, res, next) => pessoaController.deactivateStudent(req, res, next)) // * Cancela todas as matriculas de aluno que foi cancelado
 router.delete('/pessoas/:id', (req, res) => pessoaController.delete(req, res)); // * Excluir
 
 router.get('/pessoas/:estudante_id/matriculas', (req, res) => pessoaController.getEnrollments(req, res)); // * Pega a associação do AS aulasmatriculadas ativas

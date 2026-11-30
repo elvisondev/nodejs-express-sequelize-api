@@ -1,5 +1,5 @@
 'use strict';
-const validarCpf = require('../../utils/helpperCpf.js');
+const validaCPF = require('../../utils/helpperCpf.js');
 const { Model } = require('sequelize');
 module.exports = (sequelize, DataTypes) => {
   class Pessoa extends Model {
@@ -48,7 +48,7 @@ module.exports = (sequelize, DataTypes) => {
         type: DataTypes.STRING,
         validate: {
           cpfValido: cpf => {
-            if (!validarCpf(cpf)) throw new Error('Número de CPF inválido');
+            if (!validaCPF(cpf)) throw new Error('Número de CPF inválido');
           }
         }
       },

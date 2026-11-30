@@ -1,7 +1,6 @@
-const validarCpf =  cpf => {
-  if (cpf.length !== 11) return false;
+function validaCPF(cpf) {
+  if (typeof cpf !== 'string' || cpf.length !== 11 || !/^[0-9]+$/.test(cpf)) return false;
   return true;
-};
+}
 
-
-module.exports = validarCpf
+module.exports = validaCPF;
