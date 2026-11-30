@@ -1,5 +1,6 @@
 const Controllers = require('./BaseController.js');
 const MatriculaService = require('../services/MatriculaServices.js');
+const dataSource = require('../database/models');
 const { STATUS } = require('../utils/http.js');
 const Sequelize = require('sequelize');
 
@@ -31,23 +32,26 @@ class MatriculaController extends Controllers {
     }
   }
 
-  async getAllCourseFull(req, res) {
-    const lotacaoCurso = 2;
+  async getAllCourseFull(req, res, next) {
+
+    // const lotacaoCurso = 2;
     try {
       const cursosLotados = await matriculaServices.findAndCountRecords({
-        where:{
+        where: {
           status: 'matriculado'
         },
         attributes: ['curso_id'],
+        include:[{
+          model: dataSource.Curso,
+          attributes:['capacidade']
+        }],
         group: ['curso_id'],
-        having: Sequelize.literal(`count(curso_id) >= ${lotacaoCurso}`)
-       });
+        having: Sequelize.literal(`count(curso_id) >= Curso.capacidade`)
+      });
       return res.status(STATUS.OK).json(cursosLotados.count); // * .count so traz os agrupamento
-    }catch (error) {
+    } catch (error) {
       console.error(error);
-      return res
-        .status(STATUS.INTERNAL_SERVER_ERROR)
-        .json({ message: 'Erro interno do servidor' });
+      next(error);
     }
   }
 }

@@ -19,7 +19,8 @@ module.exports = (sequelize, DataTypes) => {
     {
       titulo: DataTypes.STRING,
       descricao: DataTypes.STRING,
-      data_inicio: DataTypes.DATEONLY
+      data_inicio: DataTypes.DATEONLY,
+      capacidade: DataTypes.INTEGER
     },
     {
       sequelize,
