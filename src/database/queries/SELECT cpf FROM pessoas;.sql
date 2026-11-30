@@ -1,0 +1,2 @@
+SELECT cpf
+FROM pessoas;

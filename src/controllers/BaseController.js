@@ -1,6 +1,10 @@
+const { UniqueConstraintError, ValidationError } = require('sequelize')
 const console = require('console');
 const { STATUS } = require('../utils/http.js');
 const convertIDs = require('../utils/helperfunction.js');
+const ErrorBadRequest = require('../error/BadRequest.js');
+const ErrorConflict = require('../error/Conflict.js');
+
 
 class Controllers {
   constructor(entidadeServices) {
@@ -40,7 +44,7 @@ class Controllers {
 
   async getOne(req, res) {
     const { ...params } = req.params;
-    const where = convertIDs(params)
+    const where = convertIDs(params);
 
     try {
       const oneID = await this.entidadeServices.findRecord(where);
@@ -59,38 +63,41 @@ class Controllers {
     }
   }
 
-  async create(req, res) {
+  async create(req, res, next) {
     const createUser = req.body;
 
     try {
-      const createNewUser =
+      const createnewRecord =
         await this.entidadeServices.createRecord(createUser);
 
-      if (!createNewUser) {
-        return res
-          .status(STATUS.BAD_REQUEST)
-          .json({ message: 'Error ao cadastrar usuário' });
-      }
-
       return res.status(STATUS.CREATED).json({
-        message: 'Novo usuário criado com sucesso',
-        data: createNewUser
+        message: 'Registro criado com sucesso',
+        data: createnewRecord
       });
     } catch (error) {
+
+      if(error instanceof  UniqueConstraintError){
+        const field = error.errors[0].path
+        return next(new ErrorConflict(`O valor informado para o campo '${field}' já está cadastrado.`))
+      }
+
+      if(error instanceof  ValidationError){
+        return next(new ErrorBadRequest('Os dados informados são inválidos. Verifique os campos e tente novamente.'))
+      }
+
       console.error(error);
-      return res
-        .status(STATUS.INTERNAL_SERVER_ERROR)
-        .json({ error: error.message });
+      next(error);
     }
   }
 
   async update(req, res) {
-    const { ... params  } = req.params;
+    const { ...params } = req.params;
     const dadosAtualizado = req.body;
-    const where = convertIDs(params)
+    const where = convertIDs(params);
     try {
       const foiAtualizado = await this.entidadeServices.updateRecord(
-        dadosAtualizado, where
+        dadosAtualizado,
+        where
       );
 
       if (!foiAtualizado) {

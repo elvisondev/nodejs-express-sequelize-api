@@ -34,8 +34,7 @@ class Services {
   async updateRecord(dadosAtualizados, where, transacao) {
     const ListaResgistroAtualizado = await dataSource[this.model].update(
       dadosAtualizados,
-      { where: { ...where },
-      transaction: transacao }
+      { where: { ...where }, transaction: transacao }
     );
     if (ListaResgistroAtualizado[0] === 0) {
       return false;
@@ -51,8 +50,8 @@ class Services {
     });
   }
 
-  async createRecord(newUser) {
-    return dataSource[this.model].create(newUser);
+  async createRecord(newRecord) {
+    return dataSource[this.model].create(newRecord);
   }
 }
 
