@@ -699,7 +699,6 @@ O objetivo é consolidar conhecimentos em construção de APIs REST, arquitetura
 ## Autor
 
 
-Graduado em Análise e Desenvolvimento de Sistemas, com foco em desenvolvimento back-end.
 - Desenvolvido por [elvisondev](https://github.com/elvisondev).
 - [LinkedIn](https://www.linkedin.com/in/fpelvison/)
 - [Repositório do projeto](https://github.com/elvisondev/nodejs-express-sequelize-api)
