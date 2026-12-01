@@ -1,5 +1,6 @@
 'use strict';
 const validaCPF = require('../../utils/helpperCpf.js');
+const validaEmail =require('../../utils/validaEmail.js')
 const { Model } = require('sequelize');
 module.exports = (sequelize, DataTypes) => {
   class Pessoa extends Model {
@@ -38,9 +39,8 @@ module.exports = (sequelize, DataTypes) => {
       email: {
         type: DataTypes.STRING,
         validate: {
-          isEmail: {
-            args: true,
-            msg: 'Formato do e-mail inválido'
+          emailValido: (email) => {
+            if(!validaEmail(email)) throw new Error('Formato do e-mail inválido')
           }
         }
       },
