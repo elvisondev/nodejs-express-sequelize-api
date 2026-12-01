@@ -23,7 +23,7 @@ router.get('/pessoas/:estudante_id/matriculas/todos', (req, res) => pessoaContro
 router.get('/pessoas/:estudante_id/matriculas/confirmadas', (req, res) => matriculaController.getEnrollmentsStudent(req, res)) // * Pega matriculas confirmadas
 router.get('/pessoas/matriculas/lotadas', (req, res, next) => matriculaController.getAllCourseFull(req, res, next)) // * Pega cursos lotados
 router.get('/pessoas/:estudante_id/matriculas/:id', (req, res) => matriculaController.getOne(req, res)); // * Busca por apenas matricula e id ou qualquer params
-router.post('/pessoas/:estudante_id/matriculas', (req, res, next) => matriculaController.create(req, res, next)); // * 	Criar pessoas e matricualas
+router.post('/pessoas/:estudante_id/matriculas', (req, res, next) => matriculaController.createEnrollment(req, res, next)); // * 	Criar pessoas e matricualas
 
 router.put('/pessoas/:estudante_id/matriculas/:id', (req, res) => matriculaController.update(req, res)); // * Atualiza matriculas
 router.delete('/pessoas/:estudante_id/matriculas/:id', (req, res) => matriculaController.delete(req, res)); // * Deleta matriculas
