@@ -6,10 +6,10 @@ const cursoController = new CursoController();
 const router = Router();
 
 router.get('/cursos', (req, res, next) => cursoController.getCourse(req, res, next)); // * Listas todos os cursos com dataIn/DataFn ambos ou não
-router.get('/cursos/:id', (req, res) => cursoController.getById(req, res)); // * Buscar por ID
-router.post('/cursos/', (req, res) => cursoController.create(req, res)); // * 	Criar
-router.put('/cursos/:id', (req, res) => cursoController.update(req, res)); // * Atualizar
-router.delete('/cursos/:id', (req, res) => cursoController.delete(req, res)); // * Excluir
+router.get('/cursos/:id', (req, res, next) => cursoController.getById(req, res, next)); // * Buscar por ID
+router.post('/cursos/', (req, res, next) => cursoController.create(req, res, next)); // * 	Criar
+router.put('/cursos/:id', (req, res, next) => cursoController.update(req, res, next)); // * Atualizar
+router.delete('/cursos/:id', (req, res, next) => cursoController.delete(req, res, next)); // * Excluir
 
 
 

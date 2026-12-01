@@ -14,7 +14,7 @@ class PessoaController extends Controllers {
     super(pessoaServices);
   }
 
-  async getEnrollments(req, res) {
+  async getEnrollments(req, res, next) {
     const { estudante_id } = req.params;
 
     try {
@@ -22,20 +22,16 @@ class PessoaController extends Controllers {
         Number(estudante_id)
       );
       if (!listEnrollments) {
-        return res
-          .status(STATUS.NOT_FOUND)
-          .json({ message: 'Estundante não encontrado na base de dados' });
+        return next(new ErrorNotFound('Estundante não encontrado na base de dados'));
       }
       return res.status(STATUS.OK).json(listEnrollments);
     } catch (error) {
       console.error(error);
-      return res
-        .status(STATUS.INTERNAL_SERVER_ERROR)
-        .json({ message: 'Error interno do servidor' });
+      next(error);
     }
   }
 
-  async getAllEnrollments(req, res) {
+  async getAllEnrollments(req, res, next) {
     const { estudante_id } = req.params;
 
     try {
@@ -43,28 +39,22 @@ class PessoaController extends Controllers {
         Number(estudante_id)
       );
       if (!listEnrollments) {
-        return res
-          .status(STATUS.NOT_FOUND)
-          .json({ message: 'Estundante não encontrado na base de dados' });
+        return next(new ErrorNotFound('Estundante não encontrado na base de dados'))
       }
       return res.status(STATUS.OK).json(listEnrollments);
     } catch (error) {
       console.error(error);
-      return res
-        .status(STATUS.INTERNAL_SERVER_ERROR)
-        .json({ message: 'Error interno do servidor' });
+      next(error);
     }
   }
 
-  async getAllPeople(req, res) {
+  async getAllPeople(req, res, next) {
     try {
       const listPerson = await pessoaServices.getAllRecordsScope();
       res.status(STATUS.OK).json(listPerson);
     } catch (error) {
       console.error(error);
-      return res
-        .status(STATUS.INTERNAL_SERVER_ERROR)
-        .json({ message: 'Error interno do servidor' });
+      next(error);
     }
   }
 
