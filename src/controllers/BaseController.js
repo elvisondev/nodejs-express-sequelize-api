@@ -1,48 +1,39 @@
-const { UniqueConstraintError, ValidationError } = require('sequelize')
 const console = require('console');
 const { STATUS } = require('../utils/http.js');
 const convertIDs = require('../utils/helperfunction.js');
-const ErrorBadRequest = require('../error/BadRequest.js');
-const ErrorConflict = require('../error/Conflict.js');
-
+const ErrorNotFound = require('../error/NotFound.js');
 
 class Controllers {
   constructor(entidadeServices) {
     this.entidadeServices = entidadeServices;
   }
 
-  async getAll(req, res) {
+  async getAll(req, res, next) {
     try {
       const listaRegistros = await this.entidadeServices.findAllRecords();
       return res.status(STATUS.OK).json(listaRegistros);
     } catch (error) {
       console.error(error);
-      return res
-        .status(STATUS.INTERNAL_SERVER_ERROR)
-        .json({ message: 'Erro interno do servidor' });
+      next(error);
     }
   }
 
-  async getById(req, res) {
+  async getById(req, res, next) {
     const { id } = req.params;
     try {
       const IDbuscado = await this.entidadeServices.findRecordById(Number(id));
 
       if (!IDbuscado) {
-        return res
-          .status(STATUS.NOT_FOUND)
-          .json({ message: 'Id não encontrado' });
+        return next(new ErrorNotFound('Id não encontrado'));
       }
       return res.status(STATUS.OK).json(IDbuscado);
     } catch (error) {
       console.error(error);
-      return res
-        .status(STATUS.INTERNAL_SERVER_ERROR)
-        .json({ message: 'Erro interno do servidor' });
+      next(error);
     }
   }
 
-  async getOne(req, res) {
+  async getOne(req, res, next) {
     const { ...params } = req.params;
     const where = convertIDs(params);
 
@@ -50,16 +41,12 @@ class Controllers {
       const oneID = await this.entidadeServices.findRecord(where);
 
       if (!oneID) {
-        return res
-          .status(STATUS.NOT_FOUND)
-          .json({ message: 'Busca não retornou nada' });
+        return next(new ErrorNotFound('Busca não retornou nada'));
       }
       return res.status(STATUS.OK).json(oneID);
     } catch (error) {
       console.error(error);
-      return res
-        .status(STATUS.INTERNAL_SERVER_ERROR)
-        .json({ message: 'Erro interno do servidor' });
+      next(error);
     }
   }
 
@@ -75,22 +62,12 @@ class Controllers {
         data: createnewRecord
       });
     } catch (error) {
-
-      if(error instanceof  UniqueConstraintError){
-        const field = error.errors[0].path
-        return next(new ErrorConflict(`O valor informado para o campo '${field}' já está cadastrado.`))
-      }
-
-      if(error instanceof  ValidationError){
-        return next(new ErrorBadRequest('Os dados informados são inválidos. Verifique os campos e tente novamente.'))
-      }
-
       console.error(error);
-      next(error);
+      return next(error);
     }
   }
 
-  async update(req, res) {
+  async update(req, res, next) {
     const { ...params } = req.params;
     const dadosAtualizado = req.body;
     const where = convertIDs(params);
@@ -101,29 +78,24 @@ class Controllers {
       );
 
       if (!foiAtualizado) {
-        return res
-          .status(STATUS.NOT_FOUND)
-          .json({ message: `Registro não encontrado para atualização` });
+        return next(
+          new ErrorNotFound('Registro não encontrado para atualização')
+        );
       }
       return res.status(STATUS.OK).json({ message: `Atualizado com sucesso` });
     } catch (error) {
-      console.error(error);
-      return res
-        .status(STATUS.INTERNAL_SERVER_ERROR)
-        .json({ message: 'Erro interno do servidor' });
+      return next(error);
     }
   }
 
-  async delete(req, res) {
+  async delete(req, res, next) {
     const { id } = req.params;
 
     try {
       const deleteUser = await this.entidadeServices.deleteRecord(Number(id));
 
       if (!deleteUser) {
-        return res
-          .status(STATUS.NOT_FOUND)
-          .json({ message: 'User não encontrado para exclusão' });
+        return next(new ErrorNotFound('User não encontrado para exclusão'));
       }
 
       return res
@@ -131,9 +103,7 @@ class Controllers {
         .json({ message: 'User deletado com suscesso' });
     } catch (error) {
       console.error(error);
-      return res
-        .status(STATUS.INTERNAL_SERVER_ERROR)
-        .json({ message: 'Erro interno do servidor' });
+      next(error);
     }
   }
 }

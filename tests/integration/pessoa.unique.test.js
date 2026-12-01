@@ -25,9 +25,9 @@ describe('POST /pessoas - Unicidade de CPF e e-mail', () => {
 
   beforeEach(async () => {
     await dataSource.Pessoa.destroy({
-    where: {},
-    force: true
-  });
+      where: {},
+      force: true
+    });
   });
 
   afterAll(async () => {
@@ -84,5 +84,38 @@ describe('POST /pessoas - Unicidade de CPF e e-mail', () => {
     });
 
     expect(response.status).toBe(STATUS.CONFLICT);
+  });
+
+  test('Deve rejeitar a atualização de uma pessoa com e-mail duplicado', async () => {
+    // Cria a primeira pessoa
+    const pessoa1 = await dataSource.Pessoa.create({
+      nome: 'Alex Silva',
+      email: 'alex.silva@example.com',
+      cpf: '12345678909',
+      ativo: true,
+      role: 'estudante'
+    });
+
+    // Cria a segunda pessoa com dados diferentes
+    const pessoa2 = await dataSource.Pessoa.create({
+      nome: 'Alex Ferguson',
+      email: 'alex.ferguson@example.com',
+      cpf: '73185260490',
+      ativo: true,
+      role: 'docente'
+    });
+
+    // Tenta atualizar a segunda pessoa com o e-mail da primeira
+    const response = await request(app).put(`/pessoas/${pessoa2.id}`).send({
+      email: pessoa1.email
+    });
+
+    // Verifica se a API retorna HTTP 409
+    expect(response.status).toBe(STATUS.CONFLICT);
+
+    // Verifica se o e-mail original foi preservado no banco
+    await pessoa2.reload();
+
+    expect(pessoa2.email).toBe('alex.ferguson@example.com');
   });
 });

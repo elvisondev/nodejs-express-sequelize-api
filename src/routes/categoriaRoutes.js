@@ -5,11 +5,11 @@ const categoriaController = new CategoriaController();
 
 const router = Router();
 
-router.get('/categorias', (req, res) => categoriaController.getAll(req, res)); // * Listas todos
-router.get('/categorias/:id', (req, res) => categoriaController.getById(req, res)); // * Buscar por ID
-router.post('/categorias/', (req, res) => categoriaController.create(req, res)); // * 	Criar
-router.put('/categorias/:id', (req, res) => categoriaController.update(req, res)); // * Atualizar
-router.delete('/categorias/:id', (req, res) => categoriaController.delete(req, res)); // * Excluir
+router.get('/categorias', (req, res, next) => categoriaController.getAll(req, res, next)); // * Listas todos
+router.get('/categorias/:id', (req, res, next) => categoriaController.getById(req, res, next)); // * Buscar por ID
+router.post('/categorias/', (req, res, next) => categoriaController.create(req, res, next)); // * 	Criar
+router.put('/categorias/:id', (req, res, next) => categoriaController.update(req, res, next)); // * Atualizar
+router.delete('/categorias/:id', (req, res, next) => categoriaController.delete(req, res, next)); // * Excluir
 
 
 
